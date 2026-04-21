@@ -1291,9 +1291,15 @@ function App() {
       manualRowResize: true,
       manualColumnResize: true,
       navigableHeaders: true,
-      readOnly: true,
+      // readOnly: true,
       stretchH: "all",
       licenseKey: "non-commercial-and-evaluation",
+      fixedColumnsStart: 1,
+      hiddenColumns: {
+        indicators: true,
+        columns: [2]
+      },
+      dropdownMenu: true,
     });
 
     hotInstanceRef.current = hot;

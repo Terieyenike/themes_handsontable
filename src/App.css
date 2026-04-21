@@ -1,3 +1,26 @@
+td.header-cell {
+  background: #d9d9d9;
+}
+td.total-label {
+  color: #ff0000;
+}
+td.green-text {
+  color: #6aa84f;
+}
+td.header-cell,
+td.summary-label,
+td.total-label,
+td.green-text,
+td.bold-text {
+  font-weight: 700;
+}
+
+.ht-theme-main .header-cell { font-weight: bold; background: #f0f0f0; } 
+.ht-theme-main .total-label { font-weight: bold; } 
+.ht-theme-main .summary-label { font-style: italic; } 
+.ht-theme-main .green-text { color: green; } 
+.ht-theme-main .bold-text { font-weight: bold; }
+
 .theme-examples-controls .example-container {
   display: flex;
   align-items: center;
