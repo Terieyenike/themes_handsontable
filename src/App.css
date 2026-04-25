@@ -1,12 +1,35 @@
+:root {
+  --app-spacing-xs: 0.25rem;
+  --app-spacing-sm: 0.5rem;
+  --app-spacing-md: 0.75rem;
+  --app-spacing-lg: 1rem;
+  --app-border-color: #d9d9d9;
+  --app-text-color: #1f2937;
+  --app-button-bg: #0f172a;
+  --app-button-bg-hover: #1e293b;
+  --app-button-text: #ffffff;
+  --app-focus-ring: #2563eb;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Handsontable semantic cell helpers */
 td.header-cell {
   background: #d9d9d9;
 }
+
 td.total-label {
   color: #ff0000;
 }
+
 td.green-text {
   color: #6aa84f;
 }
+
 td.header-cell,
 td.summary-label,
 td.total-label,
@@ -15,56 +38,122 @@ td.bold-text {
   font-weight: 700;
 }
 
-.ht-theme-main .header-cell { font-weight: bold; background: #f0f0f0; } 
-.ht-theme-main .total-label { font-weight: bold; } 
-.ht-theme-main .summary-label { font-style: italic; } 
-.ht-theme-main .green-text { color: green; } 
-.ht-theme-main .bold-text { font-weight: bold; }
-
-.theme-examples-controls .example-container {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
+/* Theme-specific overrides */
+.ht-theme-main .header-cell {
+  font-weight: 700;
+  background: #f0f0f0;
 }
 
+.ht-theme-main .total-label {
+  font-weight: 700;
+}
+
+.ht-theme-main .summary-label {
+  font-style: italic;
+}
+
+.ht-theme-main .green-text {
+  color: green;
+}
+
+.ht-theme-main .bold-text {
+  font-weight: 700;
+}
+
+/* Page layout */
+.theme-examples-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--app-spacing-lg);
+  min-height: 100vh;
+  padding: var(--app-spacing-lg);
+  color: var(--app-text-color);
+}
+
+.theme-examples-controls .example-container,
+.theme-examples-controls .example-controls-container {
+  display: flex;
+  align-items: center;
+}
+
+/* Theme picker */
 .theme-examples-controls .color-select {
   position: relative;
   display: inline-flex;
-  gap: 10px;
-}
-
-.theme-examples-controls .color-select:after {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%) rotate(45deg);
-  right: 20px;
+  align-items: center;
 }
 
 .theme-examples-controls .color-select select {
-  padding: 8px 70px 8px 16px;
-  border-radius: 8px;
+  min-width: 220px;
+  padding: 0.6rem 4.75rem 0.6rem 0.9rem;
+  border: 1px solid var(--app-border-color);
+  border-radius: 0.5rem;
+  background: #ffffff;
+  color: inherit;
+  font: inherit;
   appearance: none;
+  cursor: pointer;
+}
+
+.theme-examples-controls .color-select select:focus-visible {
+  outline: 2px solid var(--app-focus-ring);
+  outline-offset: 2px;
 }
 
 .theme-examples-controls .color-box {
   position: absolute;
+  top: 50%;
+  right: var(--app-spacing-sm);
+  transform: translateY(-50%);
   display: flex;
   align-items: center;
-  gap: 4px;
-  top: 50%;
-  transform: translateY(-50%);
-  right: 10px;
-  border-radius: 12px;
-  background: grey;
-  padding: 5px;
+  gap: var(--app-spacing-xs);
+  padding: 0.25rem 0.4rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.08);
   pointer-events: none;
 }
 
 .theme-examples-controls .color-box .color {
-  width: 10px;
-  height: 10px;
-  background-color: grey;
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 1px solid rgba(0, 0, 0, 0.2);
   border-radius: 50%;
-  border: 1px solid grey;
+}
+
+/* Controls */
+.theme-examples-controls .controls {
+  display: flex;
+  gap: var(--app-spacing-md);
+}
+
+.theme-examples-controls #export-file {
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--app-button-bg);
+  color: var(--app-button-text);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  transition: background-color 120ms ease-in-out;
+}
+
+.theme-examples-controls #export-file:hover {
+  background: var(--app-button-bg-hover);
+}
+
+.theme-examples-controls #export-file:focus-visible {
+  outline: 2px solid var(--app-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Handsontable wrapper */
+#exampleTheme {
+  width: 100%;
+  min-height: 60vh;
+  border: 1px solid var(--app-border-color);
+  border-radius: 0.5rem;
+  overflow: hidden;
 }

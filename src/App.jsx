@@ -26,6 +26,26 @@ function App() {
     setTheme(isDark ? "horizon-dark" : "horizon-light");
   }, []);
 
+  const handleDownloadCsv = () => {
+    const hot = hotInstanceRef.current;
+    if (!hot) return;
+
+    const exportPlugin = hot.getPlugin("exportFile");
+
+    exportPlugin.downloadFile("csv", {
+      bom: false,
+      columnDelimiter: ",",
+      columnHeaders: false,
+      exportHiddenColumns: true,
+      exportHiddenRows: true,
+      fileExtension: "csv",
+      filename: "Handsontable-CSV-file_[YYYY]-[MM]-[DD]",
+      mimeType: "text/csv",
+      rowDelimiter: "\r\n",
+      rowHeaders: true,
+    });
+  };
+
   // ✅ Create Handsontable instance
   useEffect(() => {
     const container = hotContainerRef.current;
@@ -1351,6 +1371,14 @@ function App() {
             ></span>
           </div>
         </label>
+      </div>
+
+      <div className="example-controls-container">
+        <div className="controls">
+          <button id="export-file" onClick={handleDownloadCsv}>
+            Download CSV
+          </button>
+        </div>
       </div>
 
       {/* ✅ Handsontable container */}
